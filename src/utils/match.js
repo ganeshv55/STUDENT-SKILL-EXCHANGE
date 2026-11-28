@@ -12,13 +12,13 @@ export function computeMatch(user, student) {
   const theyCanTeachMe = theyTeach.filter((s) => want.includes(s))
   const iCanTeachThem = teach.filter((s) => theyWant.includes(s))
 
-  let score = 38
-  score += theyCanTeachMe.length * 18
-  score += iCanTeachThem.length * 12
-  if (theyCanTeachMe.length && iCanTeachThem.length) score += 12
-  if (user.college && student.college === user.college) score += 4
+  let score = 58
+  score += theyCanTeachMe.length * 20
+  score += iCanTeachThem.length * 8
+  if (theyCanTeachMe.length && iCanTeachThem.length) score += 8
+  if (user.college && student.college === user.college) score += 6
 
-  return Math.max(42, Math.min(98, score))
+  return Math.max(48, Math.min(98, score))
 }
 
 export function matchReasons(user, student) {
