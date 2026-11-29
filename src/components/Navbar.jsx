@@ -1,8 +1,8 @@
-import { Bell, Menu } from 'lucide-react'
+import { Menu, Wifi, WifiOff } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 
 export default function Navbar({ onMenu }) {
-  const { currentUser } = useApp()
+  const { currentUser, socketConnected } = useApp()
   return (
     <header className="topbar">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -12,8 +12,12 @@ export default function Navbar({ onMenu }) {
         <strong>Student Skill Exchange</strong>
       </div>
       <div className="person">
-        <span className="badge badge-yellow" style={{ margin: 0 }}>
-          <Bell size={14} /> Demo
+        <span
+          className={`badge ${socketConnected ? 'badge-green' : 'badge-yellow'}`}
+          style={{ margin: 0, gap: 6 }}
+        >
+          {socketConnected ? <Wifi size={14} /> : <WifiOff size={14} />}
+          {socketConnected ? 'Live' : 'Syncing'}
         </span>
         <div className="avatar">{currentUser?.avatar}</div>
         <div>

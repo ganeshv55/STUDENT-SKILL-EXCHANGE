@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useApp } from '../context/AppContext'
 import { ArrowRight, Sparkles, Users } from 'lucide-react'
 
 const sampleSkills = [
@@ -13,6 +14,8 @@ const sampleSkills = [
 ]
 
 export default function Landing() {
+  const { loginDemo } = useApp()
+  const navigate = useNavigate()
   return (
     <div className="app-shell">
       <nav className="public-nav">
@@ -85,9 +88,15 @@ export default function Landing() {
             <h2>Ready to swap skills?</h2>
             <p className="muted">Join as a demo user and explore matching, chat, and scheduling in minutes.</p>
           </div>
-          <Link className="btn btn-primary" to="/login">
+          <button
+            className="btn btn-primary"
+            onClick={() => {
+              loginDemo()
+              navigate('/dashboard')
+            }}
+          >
             <Users size={16} /> Continue as Demo User
-          </Link>
+          </button>
         </div>
       </section>
 

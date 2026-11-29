@@ -9,6 +9,7 @@ import {
   Star,
   UserRound,
   ArrowLeftRight,
+  Wifi,
 } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 
@@ -21,6 +22,7 @@ const links = [
   { to: '/schedule', label: 'Schedule', icon: Calendar },
   { to: '/ratings', label: 'Ratings', icon: Star },
   { to: '/profile', label: 'Profile', icon: UserRound },
+  { to: '/network', label: 'Server & Network', icon: Wifi },
 ]
 
 export default function Sidebar({ open, onClose }) {
@@ -44,8 +46,8 @@ export default function Sidebar({ open, onClose }) {
       <div className="side-spacer" />
       <button
         className="side-link logout"
-        onClick={() => {
-          logout()
+        onClick={async () => {
+          await logout()
           navigate('/')
         }}
       >

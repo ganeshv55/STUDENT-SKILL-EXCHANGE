@@ -5,8 +5,15 @@ import Navbar from './Navbar'
 import Sidebar from './Sidebar'
 
 export default function AppLayout() {
-  const { currentUser } = useApp()
+  const { currentUser, loading } = useApp()
   const [open, setOpen] = useState(false)
+  if (loading) {
+    return (
+      <div className="empty" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
+        Connecting to Student Skill Exchange server...
+      </div>
+    )
+  }
   if (!currentUser) return <Navigate to="/login" replace />
 
   return (

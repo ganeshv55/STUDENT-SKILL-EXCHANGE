@@ -11,6 +11,13 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+
+# Local SQLite database and backups
+server/data/*.db
+server/data/*.db-wal
+server/data/*.db-shm
+server/data/backups/
 
 # Editor directories and files
 .vscode/*
