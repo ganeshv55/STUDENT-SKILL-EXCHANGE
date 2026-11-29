@@ -1,19 +1,44 @@
 # Student Skill Exchange
 
-Peer-to-peer frontend for students to offer skills, find teachers, request exchanges, chat, schedule sessions, and rate partners.
+Peer-to-peer campus skill exchange platform. Students teach skills they know and learn skills they want without payment. Hosted locally on a laptop acting as a mini server over Wi-Fi/LAN so multiple devices share one backend and SQLite database.
 
-## Run locally
+## Stack
+- Frontend: React 19, React Router 7, Vite 8
+- Backend: Node.js, Express, Socket.IO
+- Database: SQLite (local file, WAL mode)
+- Auth: HTTP-only cookie sessions
 
-```bash
+## Setup
+```
 npm install
-npm run dev
 ```
 
-Open the local Vite URL, then use **Continue as Demo User** or register a new profile.
+## Run (dev)
+```
+npm run dev
+```
+Vite on 5173, API on 3000.
 
-Demo login also works with:
+## Run (production)
+```
+npm run build
+npm run start
+```
+Serves frontend + API on configured PORT (default 3000).
 
-- Email: `demo@example.com`
-- Password: `demo123`
+## LAN access
+```
+npm run network-info
+```
+Open http://<laptop-LAN-IP>:3000 (prod) or :5173 (dev) from devices on same Wi-Fi. Server binds 0.0.0.0.
 
-Data is stored in `localStorage` so the demo can be connected to a Node.js / Express / MongoDB backend later.
+## Default account
+- Email: ganesh@demo.edu
+- Password: demo123
+
+## Database
+- File: server/data/skill-exchange.db
+- Backup: npm run backup
+
+## Stop
+Ctrl+C (graceful shutdown).
