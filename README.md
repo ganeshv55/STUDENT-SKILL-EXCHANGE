@@ -13,7 +13,7 @@ Open the local Vite URL, then use **Continue as Demo User** or register a new pr
 
 Demo login also works with:
 
-- Email: `ganesh@demo.edu`
+- Email: `demo@example.com`
 - Password: `demo123`
 
 Data is stored in `localStorage` so the demo can be connected to a Node.js / Express / MongoDB backend later.
