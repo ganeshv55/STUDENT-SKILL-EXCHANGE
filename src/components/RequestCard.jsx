@@ -1,6 +1,6 @@
 import SkillBadge from './SkillBadge'
 
-export default function RequestCard({ request, peer, mine, onAccept, onReject }) {
+export default function RequestCard({ request, peer, mine, onAccept, onReject, onComplete }) {
   return (
     <article className="card request-card">
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
@@ -27,6 +27,13 @@ export default function RequestCard({ request, peer, mine, onAccept, onReject })
           </button>
           <button className="btn btn-warn btn-sm" onClick={onReject}>
             Reject
+          </button>
+        </div>
+      )}
+      {request.status === 'Active' && onComplete && (
+        <div className="card-actions" style={{ marginTop: 12 }}>
+          <button className="btn btn-primary btn-sm" onClick={onComplete}>
+            Mark Completed
           </button>
         </div>
       )}

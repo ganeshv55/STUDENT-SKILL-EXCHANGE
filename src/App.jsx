@@ -13,6 +13,7 @@ import Messages from './pages/Messages'
 import Schedule from './pages/Schedule'
 import Ratings from './pages/Ratings'
 import Profile from './pages/Profile'
+import NetworkStatus from './pages/NetworkStatus'
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/schedule" element={<Schedule />} />
             <Route path="/ratings" element={<Ratings />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/network" element={<NetworkStatus />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
